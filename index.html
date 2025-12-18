@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-Smart AI | SMA DHARMA WANITA 1 PARE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <section id="login-section" class="min-h-screen flex items-center justify-center p-4 bg-emerald-600">
+        <div class="bg-white w-full max-w-md p-10 rounded-[2.5rem] shadow-2xl">
+            <div class="text-center mb-8">
+                <i class="fas fa-leaf text-5xl text-emerald-500 mb-4"></i>
+                <h1 class="text-3xl font-black tracking-tighter">ECO-SMART LOGIN</h1>
+                <p class="text-slate-400 text-sm">Sistem Informasi Lingkungan Pare</p>
+            </div>
+            <form id="login-form" class="space-y-4">
+                <input type="text" id="username" placeholder="Username" class="w-full p-4 bg-slate-100 rounded-2xl border-none focus:ring-2 focus:ring-emerald-500 outline-none" required>
+                <input type="password" id="password" placeholder="Password" class="w-full p-4 bg-slate-100 rounded-2xl border-none focus:ring-2 focus:ring-emerald-500 outline-none" required>
+                <button type="submit" class="w-full bg-slate-900 text-white font-bold py-4 rounded-2xl hover:bg-emerald-500 transition-all duration-300 shadow-lg">MASUK SISTEM</button>
+            </form>
+            <p id="error-msg" class="hidden text-red-500 text-xs mt-4 text-center font-bold italic underline">Data login salah, silakan coba lagi!</p>
+        </div>
+    </section>
+
+    <section id="main-section" class="hidden min-h-screen">
+        <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-slate-100 p-4">
+            <div class="container mx-auto flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span class="bg-emerald-600 text-white p-1 rounded font-bold text-xs uppercase">Pare</span>
+                    <span class="font-black text-xl tracking-tighter">GreenVision AI</span>
+                </div>
+                <button onclick="logout()" class="text-xs font-bold text-red-500 bg-red-50 px-4 py-2 rounded-xl hover:bg-red-500 hover:text-white transition-all">LOGOUT</button>
+            </div>
+        </nav>
+
+        <main class="container mx-auto px-4 py-8">
+            <section class="bg-white p-8 rounded-[2rem] shadow-sm mb-10">
+                <div class="max-w-3xl">
+                    <h2 class="text-2xl font-black mb-4 flex items-center gap-2">
+                        <i class="fas fa-book-open text-emerald-500"></i> Apa itu Klasifikasi Lingkungan?
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        Klasifikasi lingkungan adalah proses mengenali dan memisahkan objek di alam—khususnya limbah—berdasarkan jenis materialnya. Di <b>SMA Dharma Wanita 1 Pare</b>, kita menggunakan AI untuk memastikan setiap sampah berada di tempatnya. Dengan klasifikasi yang tepat, kita mencegah pencemaran tanah dan membantu proses daur ulang yang lebih efisien.
+                    </p>
+                </div>
+            </section>
+
+            <section class="mb-12">
+                <h3 class="text-xl font-black mb-6 italic text-slate-400 uppercase tracking-widest">Contoh Objek Nyata</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="card-img bg-white p-3 rounded-3xl shadow-md border border-slate-100">
+                        <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?q=80&w=500" alt="Organik" class="rounded-2xl w-full h-40 object-cover mb-3">
+                        <p class="text-center font-bold text-emerald-600">Limbah Organik</p>
+                    </div>
+                    <div class="card-img bg-white p-3 rounded-3xl shadow-md border border-slate-100">
+                        <img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?q=80&w=500" alt="Plastik" class="rounded-2xl w-full h-40 object-cover mb-3">
+                        <p class="text-center font-bold text-blue-600">Limbah Plastik</p>
+                    </div>
+                    <div class="card-img bg-white p-3 rounded-3xl shadow-md border border-slate-100">
+                        <img src="https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?q=80&w=500" alt="Kertas" class="rounded-2xl w-full h-40 object-cover mb-3">
+                        <p class="text-center font-bold text-yellow-600">Limbah Kertas</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="grid md:grid-cols-2 gap-8 items-start">
+                <div class="bg-white p-8 rounded-[2rem] shadow-xl border-2 border-emerald-50">
+                    <h4 class="font-black mb-4">1. Unggah Foto Objek</h4>
+                    <div id="drop-zone" class="border-4 border-dashed border-slate-100 rounded-[2rem] p-10 text-center cursor-pointer hover:bg-emerald-50 transition-all">
+                        <input type="file" id="file-input" class="hidden" accept="image/*">
+                        <div id="placeholder">
+                            <i class="fas fa-camera text-4xl text-slate-200 mb-2"></i>
+                            <p class="text-xs font-bold text-slate-400 italic">Klik untuk upload gambar produk</p>
+                        </div>
+                        <img id="preview" src="#" class="hidden w-full rounded-2xl shadow-lg border-4 border-white">
+                    </div>
+                    <button id="btn-scan" onclick="processAI()" class="hidden mt-6 w-full bg-emerald-600 text-white font-black py-4 rounded-2xl hover:scale-[1.02] transition-transform">ANALISIS AI SEKARANG</button>
+                </div>
+
+                <div class="bg-white p-8 rounded-[2rem] shadow-xl min-h-[400px] flex flex-col items-center justify-center">
+                    <div id="ai-idle" class="text-center opacity-30 italic"><i class="fas fa-microchip text-6xl mb-4"></i><p>Menunggu Data...</p></div>
+                    <div id="ai-loading" class="hidden text-center"><div class="spinner mx-auto mb-4"></div><p class="font-black text-emerald-600 animate-pulse">AI Sedang Berpikir...</p></div>
+                    <div id="ai-result" class="hidden w-full text-center fade-in">
+                        <div id="res-icon" class="text-8xl mb-4 transform scale-110"></div>
+                        <h5 id="res-label" class="text-4xl font-black text-slate-800 mb-4"></h5>
+                        <div class="bg-emerald-50 p-6 rounded-3xl border border-emerald-100 text-left">
+                            <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest block mb-2">Edukasi Sosial:</span>
+                            <p id="res-edu" class="text-slate-600 text-sm leading-relaxed italic"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
